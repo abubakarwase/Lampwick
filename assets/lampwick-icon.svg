@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <title>Lampwick app icon</title>
+  <rect x="6" y="6" width="88" height="88" rx="20" fill="#1F3A5F"/>
+  <path transform="translate(32.747 70) scale(0.05400 -0.05400)" fill="#FFFFFF" d="M62 0V48L120 57Q139 60 145.0 70.0Q151 80 151 108V596Q151 621 144.5 630.5Q138 640 118 643L62 652V700H348V652L282 642Q263 639 256.5 630.5Q250 622 250 596V55H363Q397 55 420.5 61.5Q444 68 461.5 85.5Q479 103 493.0 134.0Q507 165 522 214H577L552 0Z"/>
+  <path d="M66 6 H76 V26 L71 22 L66 26 Z" fill="#F2B94B"/>
+</svg>

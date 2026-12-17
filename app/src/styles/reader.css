@@ -1,0 +1,319 @@
+.reader,
+.reader[data-theme="light"] {
+  --rd-bg: #FFFFFF;
+  --rd-surface: #FAFAFB;
+  --rd-text: #24262B;
+  --rd-heading: #1A1B1F;
+  --rd-muted: #5E6066;
+  --rd-border: #E7E7EA;
+  --rd-code-bg: #F5F5F7;
+  --rd-note-bg: #EEF6F5;
+  --rd-note-text: #1F3B38;
+  --rd-control: #3A3C42;
+  --rd-back: #2B2D33;
+  --rd-hover: #F0F0F2;
+  --rd-active: #EEEEF1;
+  --rd-track: #ECECEF;
+  --rd-progress-track: #E6E6EA;
+  --rd-accent-bg: #E6F2F0;
+  --rd-accent-text: #0B4F4A;
+  --rd-font: "Literata", Georgia, serif;
+  --rd-size: 19px;
+  --rd-lh: 1.75;
+  --rd-width: 680px;
+}
+
+.reader[data-theme="sepia"] {
+  --rd-bg: #F7F1E3;
+  --rd-surface: #F1EAD8;
+  --rd-text: #3B3127;
+  --rd-heading: #2A2219;
+  --rd-muted: #6E604E;
+  --rd-border: #E4D9C2;
+  --rd-code-bg: #EFE6D2;
+  --rd-note-bg: #E6EDE3;
+  --rd-note-text: #2F3B2F;
+  --rd-control: #3B3127;
+  --rd-back: #3B3127;
+  --rd-hover: #EAE0CA;
+  --rd-active: #E4D9C2;
+  --rd-track: #E4D9C2;
+  --rd-progress-track: #E4D9C2;
+  --rd-accent-bg: #E6EDE3;
+  --rd-accent-text: #0B4F4A;
+}
+
+.reader[data-theme="dark"] {
+  --rd-bg: #18191C;
+  --rd-surface: #1F2024;
+  --rd-text: #D9DADE;
+  --rd-heading: #F2F2F4;
+  --rd-muted: #9A9CA3;
+  --rd-border: #2E3036;
+  --rd-code-bg: #24262B;
+  --rd-note-bg: #1C2E2C;
+  --rd-note-text: #CDE5E1;
+  --rd-control: #D9DADE;
+  --rd-back: #D9DADE;
+  --rd-hover: #2A2C32;
+  --rd-active: #2E3036;
+  --rd-track: #2E3036;
+  --rd-progress-track: #2E3036;
+  --rd-accent-bg: #1C2E2C;
+  --rd-accent-text: #7DD3C8;
+}
+
+.rd-article-wrap {
+  position: relative;
+  max-width: var(--rd-width);
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  box-sizing: content-box;
+}
+
+.rd-chapter {
+  font-family: var(--rd-font);
+  font-size: var(--rd-size);
+  line-height: var(--rd-lh);
+  color: var(--rd-text);
+}
+
+.rd-chapter p {
+  margin: 0 0 22px;
+}
+
+.rd-chapter a {
+  color: #0F766E;
+}
+
+.rd-chapter a:hover {
+  color: #0B5A54;
+}
+
+.rd-chapter .rd-label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0F766E;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.rd-chapter h1 {
+  margin: 8px 0 28px;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--rd-heading);
+  letter-spacing: -0.01em;
+}
+
+.rd-chapter h2 {
+  margin: 36px 0 16px;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--rd-heading);
+}
+
+.rd-chapter h3 {
+  margin: 28px 0 12px;
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--rd-heading);
+}
+
+.rd-chapter pre {
+  margin: 8px 0 28px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--rd-code-bg);
+  border: 1px solid var(--rd-border);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--rd-text);
+  overflow-x: auto;
+  white-space: pre;
+  position: relative;
+}
+
+.rd-chapter pre code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.rd-chapter :not(pre) > code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  background: var(--rd-code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.rd-chapter .rd-note {
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--rd-note-bg);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--rd-note-text);
+}
+
+.rd-chapter .rd-note-title {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.rd-chapter .rd-note p:last-child {
+  margin-bottom: 0;
+}
+
+.rd-chapter figure {
+  margin: 28px 0;
+}
+
+.rd-chapter img {
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.rd-chapter figcaption {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rd-muted);
+  margin-top: 8px;
+}
+
+.rd-chapter ul,
+.rd-chapter ol {
+  margin: 0 0 22px;
+  padding-left: 1.4em;
+}
+
+.rd-chapter ul {
+  list-style-type: disc;
+}
+
+.rd-chapter ol {
+  list-style-type: decimal;
+}
+
+.rd-chapter li {
+  margin: 0 0 8px;
+}
+
+.rd-chapter blockquote {
+  margin: 0 0 22px;
+  padding-left: 20px;
+  border-left: 3px solid var(--rd-border);
+}
+
+.rd-chapter table {
+  border-collapse: collapse;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  margin: 0 0 28px;
+  display: block;
+  overflow-x: auto;
+}
+
+.rd-chapter td,
+.rd-chapter th {
+  border: 1px solid var(--rd-border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.rd-chapter th {
+  font-weight: 600;
+}
+
+.rd-chapter em {
+  font-style: italic;
+}
+
+.rd-chapter strong {
+  font-weight: 600;
+}
+
+.rd-chapter hr {
+  border: 0;
+  border-top: 1px solid var(--rd-border);
+  margin: 28px 0;
+}
+
+.rd-chapter .rd-noteref {
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.rd-chapter .rd-fn {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--rd-muted);
+}
+
+.rd-chapter pre .rd-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--rd-bg);
+  border: 1px solid #E1E1E5;
+  color: var(--rd-control);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rd-chapter pre:hover .rd-copy,
+.rd-chapter pre .rd-copy:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+::highlight(hl-yellow) {
+  background-color: rgba(242, 201, 76, 0.42);
+}
+
+::highlight(hl-blue) {
+  background-color: rgba(91, 155, 240, 0.30);
+}
+
+::highlight(hl-green) {
+  background-color: rgba(92, 196, 138, 0.32);
+}
+
+::highlight(hl-pink) {
+  background-color: rgba(238, 127, 181, 0.32);
+}
+
+::highlight(hl-note) {
+  text-decoration: underline dotted 1.5px;
+  text-underline-offset: 3px;
+}
+
+::highlight(rd-search) {
+  background-color: rgba(15, 118, 110, 0.16);
+}
+
+::highlight(rd-search-current) {
+  background-color: rgba(15, 118, 110, 0.34);
+}

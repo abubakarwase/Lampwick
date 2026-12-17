@@ -1,0 +1,20 @@
+# Books are local data, never in git
+*.epub
+
+# App build output
+app/node_modules/
+app/dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+
+# macOS
+.DS_Store
+
+# Design export zips (unzipped copies live in design-mock/)
+*.zip
+
+# pnpm store
+.pnpm-store/
+
+# Design reference, kept local
+design-mock/
