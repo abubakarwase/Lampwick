@@ -17,8 +17,8 @@ Lampwick is a calm, simple app for reading e-books on your Mac.
 ## Install Lampwick
 
 1. Go to the [download page](https://github.com/abubakarwase/Lampwick/releases/latest).
-2. Under **Assets**, click **Lampwick_1.0.0_aarch64.dmg**. The file downloads to your **Downloads** folder.
-3. Open your **Downloads** folder and double-click **Lampwick_1.0.0_aarch64.dmg**. A small window opens.
+2. Under **Assets**, click the file that ends in **.dmg** (for example **Lampwick_1.0.1_aarch64.dmg**). The file downloads to your **Downloads** folder.
+3. Open your **Downloads** folder and double-click the **Lampwick** `.dmg` file you downloaded. A small window opens.
 4. In that window, drag the **Lampwick** icon onto the **Applications** folder icon.
 5. Close the window. In Finder's sidebar, click the eject button ⏏ next to **Lampwick** to put the installer away. You can now delete the `.dmg` file from Downloads.
 6. Open your **Applications** folder and double-click **Lampwick**.
@@ -129,7 +129,7 @@ pnpm tauri build    # release build
 Release outputs:
 
 - `app/src-tauri/target/release/bundle/macos/Lampwick.app`
-- `app/src-tauri/target/release/bundle/dmg/Lampwick_1.0.0_aarch64.dmg`
+- `app/src-tauri/target/release/bundle/dmg/Lampwick_<version>_aarch64.dmg`
 
 Regenerate the app icon from `assets/lampwick-icon.svg`:
 
