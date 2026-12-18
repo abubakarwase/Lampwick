@@ -82,6 +82,24 @@ type HighlightPopoverState =
 
 const MAX_CACHE_ENTRIES = 3;
 const SAVE_DEBOUNCE_MS = 1000;
+const ARROW_DELAY_MS = 150;
+const ARROW_EASE_IN_MS = 200;
+const ARROW_SPEED_MIN = 300;
+const ARROW_SPEED_MAX = 2400;
+const ARROW_RAMP_MS = 1500;
+const ARROW_COAST_MS = 180;
+
+type ArrowScroll = {
+  dir: number;
+  pressedAt: number;
+  last: number;
+  raf: number;
+  pos: number;
+  set: number;
+  speed: number;
+  releasedAt: number | null;
+  releaseSpeed: number;
+};
 
 function putCache(cache: Map<number, string>, idx: number, value: string): void {
   if (cache.has(idx)) {
@@ -1120,6 +1138,102 @@ export function Reader({ bookId, at, onBack }: ReaderProps) {
     copyWithCitation(activePopoverHighlight.text, targetIdx, true);
   }, [popover, loadedChapter, activePopoverHighlight, copyWithCitation]);
 
+  const arrowScrollRef = useRef<ArrowScroll | null>(null);
+
+  const stopArrowScroll = useCallback(() => {
+    const state = arrowScrollRef.current;
+    if (!state) return;
+    cancelAnimationFrame(state.raf);
+    arrowScrollRef.current = null;
+  }, []);
+
+  const startArrowScroll = useCallback(
+    (dir: number) => {
+      const current = arrowScrollRef.current;
+      if (current && current.dir === dir && current.releasedAt === null) return;
+      stopArrowScroll();
+      const scroller = scrollerRef.current;
+      if (!scroller) return;
+      const now = performance.now();
+      const state: ArrowScroll = {
+        dir,
+        pressedAt: now,
+        last: now,
+        raf: 0,
+        pos: scroller.scrollTop,
+        set: scroller.scrollTop,
+        speed: 0,
+        releasedAt: null,
+        releaseSpeed: 0,
+      };
+      const step = (t: number) => {
+        const el = scrollerRef.current;
+        if (!el || arrowScrollRef.current !== state) return;
+        const dt = Math.min(Math.max(t - state.last, 0), 50);
+        state.last = t;
+        if (Math.abs(el.scrollTop - state.set) > 2) state.pos = el.scrollTop;
+        if (state.releasedAt !== null) {
+          const k = 1 - (t - state.releasedAt) / ARROW_COAST_MS;
+          if (k <= 0) {
+            arrowScrollRef.current = null;
+            return;
+          }
+          state.speed = state.releaseSpeed * k * k;
+        } else {
+          const held = t - state.pressedAt - ARROW_DELAY_MS;
+          if (held < 0) {
+            state.raf = requestAnimationFrame(step);
+            return;
+          }
+          const ramp = Math.min(held / ARROW_RAMP_MS, 1);
+          const easeIn = Math.min(held / ARROW_EASE_IN_MS, 1);
+          state.speed =
+            (ARROW_SPEED_MIN + (ARROW_SPEED_MAX - ARROW_SPEED_MIN) * ramp * ramp) *
+            easeIn * (2 - easeIn);
+        }
+        const max = el.scrollHeight - el.clientHeight;
+        state.pos = Math.min(Math.max(state.pos + (dir * state.speed * dt) / 1000, 0), max);
+        const next = Math.round(state.pos);
+        if (next !== state.set) {
+          el.scrollTop = next;
+          state.set = next;
+        }
+        state.raf = requestAnimationFrame(step);
+      };
+      arrowScrollRef.current = state;
+      state.raf = requestAnimationFrame(step);
+    },
+    [stopArrowScroll],
+  );
+
+  const releaseArrowScroll = useCallback((lineStep: number) => {
+    const state = arrowScrollRef.current;
+    if (!state || state.releasedAt !== null) return;
+    if (state.speed === 0) {
+      cancelAnimationFrame(state.raf);
+      arrowScrollRef.current = null;
+      scrollerRef.current?.scrollBy({ top: state.dir * lineStep, behavior: "smooth" });
+      return;
+    }
+    state.releasedAt = performance.now();
+    state.releaseSpeed = state.speed;
+  }, []);
+
+  const lineStep = Math.round(settings.fontSize * settings.lineHeight * 2);
+
+  useEffect(() => {
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") releaseArrowScroll(lineStep);
+    };
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", stopArrowScroll);
+    return () => {
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", stopArrowScroll);
+      stopArrowScroll();
+    };
+  }, [releaseArrowScroll, stopArrowScroll, lineStep]);
+
   const hasOverlay =
     settingsOpen || footnote != null || zoomedImage != null || isPopoverOpen;
 
@@ -1229,6 +1343,12 @@ export function Reader({ bookId, at, onBack }: ReaderProps) {
 
       if (e.shiftKey) return;
 
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!e.repeat) startArrowScroll(e.key === "ArrowDown" ? 1 : -1);
+        return;
+      }
+
       if (e.key === "j" || e.key === "J") {
         e.preventDefault();
         const step = Math.round(settings.fontSize * settings.lineHeight * 3);
@@ -1270,6 +1390,7 @@ export function Reader({ bookId, at, onBack }: ReaderProps) {
     goBackHistory,
     goForwardHistory,
     handleOpenSearch,
+    startArrowScroll,
     settings.fontSize,
     settings.lineHeight,
   ]);

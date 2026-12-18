@@ -1,6 +1,6 @@
 [package]
 name = "lampwick"
-version = "1.0.0"
+version = "1.0.1"
 description = "Lampwick, a local EPUB reader"
 authors = ["Abu Bakar Wase"]
 license = "MIT"
