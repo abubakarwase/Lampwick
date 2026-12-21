@@ -42,7 +42,8 @@ function readerFallbackBg(): string {
 }
 
 export default function App() {
-  const { folders, books, home, addFolder, removeFolder, refresh } = useLibrary();
+  const { folders, books, home, addFolder, removeFolder, refreshLibrary, refresh } =
+    useLibrary();
   const [route, setRoute] = useState<Route>({ name: "library" });
   const [filter, setFilter] = useState<LibraryFilter>("all");
   const [query, setQuery] = useState("");
@@ -130,6 +131,7 @@ export default function App() {
           home={home}
           onAddFolder={addFolder}
           onRemoveFolder={removeFolder}
+          onRefresh={refreshLibrary}
         />
         <LibraryView
           books={books}

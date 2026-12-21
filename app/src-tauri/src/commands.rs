@@ -53,6 +53,18 @@ pub async fn remove_folder(state: State<'_, AppState>, id: i64) -> Result<()> {
 }
 
 #[tauri::command]
+pub async fn refresh_library(state: State<'_, AppState>) -> Result<usize> {
+    let db = Arc::clone(&state.db);
+    let library = Arc::clone(&state.library);
+    let data_dir = state.data_dir.clone();
+    run_blocking(move || {
+        let mut conn = db.lock().expect("db mutex poisoned");
+        library.refresh(&mut conn, &data_dir)
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn list_books(state: State<'_, AppState>) -> Result<Vec<BookSummary>> {
     let db = Arc::clone(&state.db);
     run_blocking(move || {

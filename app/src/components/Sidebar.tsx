@@ -18,6 +18,7 @@ interface SidebarProps {
   home: string;
   onAddFolder: (path: string) => Promise<void>;
   onRemoveFolder: (id: number) => Promise<void>;
+  onRefresh: () => Promise<void>;
 }
 
 const NAV_ITEMS: {
@@ -80,8 +81,10 @@ export const Sidebar = memo(function Sidebar({
   home,
   onAddFolder,
   onRemoveFolder,
+  onRefresh,
 }: SidebarProps) {
   const [addError, setAddError] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -125,6 +128,19 @@ export const Sidebar = memo(function Sidebar({
       await onRemoveFolder(id);
     } catch (err) {
       setAddError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleRefresh = async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    setAddError(null);
+    try {
+      await onRefresh();
+    } catch (err) {
+      setAddError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setRefreshing(false);
     }
   };
 
@@ -203,8 +219,33 @@ export const Sidebar = memo(function Sidebar({
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="px-[10px] text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+        <div className="flex items-center justify-between px-[10px] text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
           Source folder
+          <button
+            type="button"
+            title="Refresh library"
+            aria-label="Refresh library"
+            aria-busy={refreshing}
+            disabled={refreshing}
+            onClick={() => void handleRefresh()}
+            className="flex size-5 cursor-pointer items-center justify-center rounded text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default disabled:opacity-50"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={refreshing ? "shrink-0 animate-spin" : "shrink-0"}
+            >
+              <path d="M21 12a9 9 0 1 1-3-6.7" />
+              <path d="M21 4v5h-5" />
+            </svg>
+          </button>
         </div>
         {folders.map((folder) => (
           <div

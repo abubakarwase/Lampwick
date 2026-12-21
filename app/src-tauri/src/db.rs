@@ -234,6 +234,30 @@ pub fn count_missing_books(conn: &Connection) -> Result<i64> {
     Ok(count)
 }
 
+pub fn delete_gone_books(conn: &mut Connection) -> Result<Vec<i64>> {
+    let rows: Vec<(i64, String, Option<i64>, Option<String>)> = {
+        let mut stmt = conn.prepare(
+            "SELECT b.id, b.path, b.missing_at, f.path FROM books b \
+             LEFT JOIN folders f ON f.id = b.folder_id",
+        )?;
+        stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
+            .collect::<std::result::Result<_, _>>()?
+    };
+    let ids: Vec<i64> = rows
+        .into_iter()
+        .filter(|(_, _, _, folder)| folder.as_ref().is_none_or(|f| Path::new(f).is_dir()))
+        .filter(|(_, path, missing_at, _)| missing_at.is_some() || !Path::new(path).is_file())
+        .map(|(id, _, _, _)| id)
+        .collect();
+    let tx = conn.transaction()?;
+    for id in &ids {
+        tx.execute("DELETE FROM fts WHERE book_id = ?1", params![id])?;
+        tx.execute("DELETE FROM books WHERE id = ?1", params![id])?;
+    }
+    tx.commit()?;
+    Ok(ids)
+}
+
 pub fn list_folder_book_paths(
     conn: &Connection,
     folder_id: i64,

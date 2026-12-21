@@ -113,6 +113,7 @@ pub fn run() {
             commands::list_folders,
             commands::add_folder,
             commands::remove_folder,
+            commands::refresh_library,
             commands::list_books,
             commands::get_book,
             commands::get_toc,

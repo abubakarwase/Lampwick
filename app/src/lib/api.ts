@@ -134,6 +134,10 @@ export function removeFolder(id: number): Promise<void> {
   return invoke<void>("remove_folder", { id });
 }
 
+export function refreshLibrary(): Promise<number> {
+  return invoke<number>("refresh_library");
+}
+
 export function listBooks(): Promise<BookSummary[]> {
   return invoke<BookSummary[]>("list_books");
 }
