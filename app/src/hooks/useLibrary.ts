@@ -5,6 +5,7 @@ import {
   listBooks,
   listFolders,
   onLibraryChanged,
+  refreshLibrary as apiRefreshLibrary,
   removeFolder as apiRemoveFolder,
   type BookSummary,
   type Folder,
@@ -16,6 +17,7 @@ export interface UseLibraryResult {
   home: string;
   addFolder: (path: string) => Promise<void>;
   removeFolder: (id: number) => Promise<void>;
+  refreshLibrary: () => Promise<void>;
   refresh: () => Promise<void>;
 }
 
@@ -105,5 +107,18 @@ export function useLibrary(): UseLibraryResult {
     [refresh],
   );
 
-  return { folders, books, home, addFolder, removeFolder, refresh };
+  const refreshLibrary = useCallback(async () => {
+    await apiRefreshLibrary();
+    await refresh();
+  }, [refresh]);
+
+  return {
+    folders,
+    books,
+    home,
+    addFolder,
+    removeFolder,
+    refreshLibrary,
+    refresh,
+  };
 }

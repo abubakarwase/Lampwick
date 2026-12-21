@@ -34,7 +34,7 @@ function readerFallbackBg(): string {
     if (raw) {
       const parsed = JSON.parse(raw) as { theme?: unknown };
       if (parsed?.theme === "dark") return "#18191C";
-      if (parsed?.theme === "sepia") return "#F7F1E3";
+      if (parsed?.theme === "sepia") return "#FDFBF7";
     }
   } catch {
   }
@@ -42,7 +42,8 @@ function readerFallbackBg(): string {
 }
 
 export default function App() {
-  const { folders, books, home, addFolder, removeFolder, refresh } = useLibrary();
+  const { folders, books, home, addFolder, removeFolder, refreshLibrary, refresh } =
+    useLibrary();
   const [route, setRoute] = useState<Route>({ name: "library" });
   const [filter, setFilter] = useState<LibraryFilter>("all");
   const [query, setQuery] = useState("");
@@ -130,6 +131,7 @@ export default function App() {
           home={home}
           onAddFolder={addFolder}
           onRemoveFolder={removeFolder}
+          onRefresh={refreshLibrary}
         />
         <LibraryView
           books={books}

@@ -170,6 +170,26 @@ impl Library {
         Ok(())
     }
 
+    pub fn refresh(&self, conn: &mut Connection, data_dir: &Path) -> Result<usize> {
+        for folder in db::list_folders(conn)? {
+            scan_folder_inner(
+                conn,
+                data_dir,
+                folder.id,
+                Path::new(&folder.path),
+                &*self.on_change,
+            );
+        }
+        let ids = db::delete_gone_books(conn)?;
+        let books = data_dir.join("books");
+        for id in &ids {
+            let _ = fs::remove_dir_all(books.join(id.to_string()));
+            let _ = fs::remove_dir_all(books.join(format!("{id}.tmp")));
+        }
+        (self.on_change)(Event::LibraryChanged);
+        Ok(ids.len())
+    }
+
     pub fn queue_scan_all(&self) {
         if let Some(ref tx) = self.tx {
             let _ = tx.send(Job::ScanAll);

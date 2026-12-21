@@ -56,6 +56,7 @@ export const BookPanel = memo(function BookPanel({
 }: BookPanelProps) {
   const [tab, setTab] = useState<PanelTab>("contents");
   const [failedCoverUrl, setFailedCoverUrl] = useState<string | null>(null);
+  const [collapsedIdx, setCollapsedIdx] = useState<number | null>(null);
   const currentCardRef = useRef<HTMLDivElement | null>(null);
 
   const linearChapters = useMemo(
@@ -104,9 +105,7 @@ export const BookPanel = memo(function BookPanel({
 
   if (!book) {
     return (
-      <div
-        className={hidden ? "hidden" : "flex min-h-0 flex-1 flex-col"}
-      />
+      <div className={hidden ? "hidden" : "flex min-h-0 flex-1 flex-col"} />
     );
   }
 
@@ -117,9 +116,7 @@ export const BookPanel = memo(function BookPanel({
   const fileName = fileNameFromPath(book.path);
 
   return (
-    <div
-      className={hidden ? "hidden" : "flex min-h-0 flex-1 flex-col"}
-    >
+    <div className={hidden ? "hidden" : "flex min-h-0 flex-1 flex-col"}>
       <div className="flex flex-none flex-col gap-4 border-b border-[var(--rd-border)] px-5 pt-5 pb-4">
         <div className="flex gap-[14px]">
           {showCoverImage ? (
@@ -132,7 +129,8 @@ export const BookPanel = memo(function BookPanel({
               onError={() => setFailedCoverUrl(book.coverUrl)}
               className="block h-auto w-[72px] flex-none self-start rounded-[4px]"
               style={{
-                boxShadow: "0 1px 2px rgba(0,0,0,0.06), 0 3px 8px rgba(0,0,0,0.08)",
+                boxShadow:
+                  "0 1px 2px rgba(0,0,0,0.06), 0 3px 8px rgba(0,0,0,0.08)",
                 outline: "1px solid rgba(0,0,0,0.08)",
                 outlineOffset: "-1px",
               }}
@@ -255,7 +253,10 @@ export const BookPanel = memo(function BookPanel({
         className="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-5"
       >
         {tab === "contents" ? (
-          <nav aria-label="Table of contents" className="flex flex-col gap-[2px]">
+          <nav
+            aria-label="Table of contents"
+            className="flex flex-col gap-[2px]"
+          >
             {linearChapters.map((ch) => {
               const title = chapterTitle(ch);
               const isCurrent = ch.idx === currentChapterIdx;
@@ -264,35 +265,52 @@ export const BookPanel = memo(function BookPanel({
 
               if (isCurrent) {
                 const activeSecIdx = currentSectionIdx(ch.sections, block);
+                const isCollapsed = collapsedIdx === ch.idx;
                 return (
                   <div
                     key={ch.idx}
                     ref={currentCardRef}
                     className="my-1 rounded-[10px] border border-[var(--rd-border)] bg-[var(--rd-bg)] pt-[6px] pb-2"
                   >
-                    <button
-                      type="button"
-                      onClick={() => onSelectChapter(ch.idx)}
-                      className="flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] border-0 bg-transparent px-3 py-1.5 text-left text-[14px] font-semibold text-[var(--rd-heading)] hover:bg-[var(--rd-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
-                    >
-                      <span className="min-w-0">{title}</span>
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                        className="flex-none"
+                    <div className="flex items-center gap-1 pr-[6px]">
+                      <button
+                        type="button"
+                        onClick={() => onSelectChapter(ch.idx)}
+                        className="flex min-h-[40px] min-w-0 flex-1 cursor-pointer items-center rounded-[8px] border-0 bg-transparent px-3 py-1.5 text-left text-[14px] font-semibold text-[var(--rd-heading)] hover:bg-[var(--rd-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
                       >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </button>
+                        <span className="min-w-0">{title}</span>
+                      </button>
+                      {ch.sections.length > 0 ? (
+                        <button
+                          type="button"
+                          aria-label={
+                            isCollapsed ? "Expand chapter" : "Collapse chapter"
+                          }
+                          aria-expanded={!isCollapsed}
+                          onClick={() =>
+                            setCollapsedIdx(isCollapsed ? null : ch.idx)
+                          }
+                          className="flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--rd-heading)] hover:bg-[var(--rd-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+                        >
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className={`flex-none transition-transform ${isCollapsed ? "-rotate-90" : ""}`}
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </button>
+                      ) : null}
+                    </div>
 
-                    {ch.sections.length > 0 ? (
+                    {ch.sections.length > 0 && !isCollapsed ? (
                       <div className="flex flex-col text-[13px]">
                         {ch.sections.map((sec, secIdx) => {
                           const isCurrentSec = secIdx === activeSecIdx;
@@ -477,7 +495,14 @@ export const BookPanel = memo(function BookPanel({
                         strokeLinejoin="round"
                         aria-hidden="true"
                       >
-                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <rect
+                          width="14"
+                          height="14"
+                          x="8"
+                          y="8"
+                          rx="2"
+                          ry="2"
+                        />
                         <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                       </svg>
                     </button>

@@ -22,7 +22,7 @@ const THEME_OPTIONS: readonly {
   border: string;
 }[] = [
   { value: "light", label: "Light", bg: "#FFFFFF", border: "#D4D4D8" },
-  { value: "sepia", label: "Sepia", bg: "#F7F1E3", border: "#E4D9C2" },
+  { value: "sepia", label: "Sepia", bg: "#FDFBF7", border: "#EBE5D8" },
   { value: "dark", label: "Dark", bg: "#18191C", border: "#2E3036" },
 ];
 
