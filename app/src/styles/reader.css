@@ -24,21 +24,21 @@
 }
 
 .reader[data-theme="sepia"] {
-  --rd-bg: #F7F1E3;
-  --rd-surface: #F1EAD8;
+  --rd-bg: #FDFBF7;
+  --rd-surface: #F9F6EF;
   --rd-text: #3B3127;
   --rd-heading: #2A2219;
   --rd-muted: #6E604E;
-  --rd-border: #E4D9C2;
-  --rd-code-bg: #EFE6D2;
+  --rd-border: #EBE5D8;
+  --rd-code-bg: #F6F2E9;
   --rd-note-bg: #E6EDE3;
   --rd-note-text: #2F3B2F;
   --rd-control: #3B3127;
   --rd-back: #3B3127;
-  --rd-hover: #EAE0CA;
-  --rd-active: #E4D9C2;
-  --rd-track: #E4D9C2;
-  --rd-progress-track: #E4D9C2;
+  --rd-hover: #F4EFE5;
+  --rd-active: #EFE9DC;
+  --rd-track: #EFE9DC;
+  --rd-progress-track: #EBE5D8;
   --rd-accent-bg: #E6EDE3;
   --rd-accent-text: #0B4F4A;
 }

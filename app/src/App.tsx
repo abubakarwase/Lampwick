@@ -34,7 +34,7 @@ function readerFallbackBg(): string {
     if (raw) {
       const parsed = JSON.parse(raw) as { theme?: unknown };
       if (parsed?.theme === "dark") return "#18191C";
-      if (parsed?.theme === "sepia") return "#F7F1E3";
+      if (parsed?.theme === "sepia") return "#FDFBF7";
     }
   } catch {
   }
